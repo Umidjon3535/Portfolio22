@@ -2,7 +2,8 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { translations, type Lang } from "@/lib/i18n";
 
-type LangCtx = { lang: Lang; t: typeof translations.uz; toggle: () => void };
+type T = typeof translations.uz | typeof translations.en;
+type LangCtx = { lang: Lang; t: T; toggle: () => void };
 const LangContext = createContext<LangCtx>({
   lang: "uz",
   t: translations.uz,
